@@ -1,0 +1,21 @@
+@use "foundation"as *;
+
+.l-inner {
+  width: rem(1150);
+  max-width: 100%;
+  padding-left: $padding-pc;
+  padding-right: $padding-pc;
+  margin-right: auto;
+  margin-left: auto;
+
+
+  @include mq("md") {
+    padding-left: $padding-sp;
+    padding-right: $padding-sp;
+  }
+
+
+
+
+
+}

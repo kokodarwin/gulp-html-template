@@ -1,0 +1,19 @@
+@use "foundation"as *;
+
+@for $i from 1 through 20 {
+  .u-mt#{$i * 10} {
+    margin-top: $i*10px !important;
+    margin-top: rem($i*10) !important;
+  }
+}
+
+@include mq("md") {
+
+  @for $i from 1 through 20 {
+    .u-mtSp#{$i * 10} {
+      margin-top: $i*10px !important;
+      margin-top: rem($i*10) !important;
+    }
+  }
+
+}

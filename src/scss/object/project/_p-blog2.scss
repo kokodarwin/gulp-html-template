@@ -1,0 +1,113 @@
+@use "../../foundation/"as *;
+
+////////////////////
+// .p-blog2（コーディングルール準拠版）
+////////////////////
+
+.p-blog2 {
+  padding-block: rem(80);
+}
+
+.p-blog2__container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(rem(300), 1fr));
+  gap: rem(30);
+
+  @include mq("md") {
+    grid-template-columns: 1fr;
+    gap: rem(20);
+
+  }
+}
+
+.p-blog2__card {
+  background-color: $white;
+  border-radius: rem(8);
+  box-shadow: rem(0) rem(4) rem(16) rgba(#000, 0.1);
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.p-blog2__card:hover {
+  transform: translateY(rem(-4));
+  box-shadow: rem(0) rem(8) rem(24) rgba(#000, 0.15);
+}
+
+.p-blog2__cardLink {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.p-blog2__cardLink:hover {
+  color: inherit;
+}
+
+.p-blog2__cardImage {
+  width: 100%;
+  height: rem(200);
+  object-fit: cover;
+  display: block;
+}
+
+.p-blog2__cardContent {
+  padding-top: rem(20);
+  padding-right: rem(20);
+}
+
+.p-blog2__cardMeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: rem(12);
+}
+
+.p-blog2__cardDate {
+  font-size: rem(14);
+  color: $text;
+  letter-spacing: rem(0.02);
+}
+
+.p-blog2__cardCategory {
+  background-color: $gray1;
+  color: $text;
+  font-size: rem(12);
+  padding-top: rem(4);
+  padding-right: rem(8);
+  border-radius: rem(4);
+  letter-spacing: rem(0.02);
+}
+
+.p-blog2__cardTitle {
+  font-size: rem(18);
+  font-weight: $semibold;
+  color: $black;
+  line-height: 1.2;
+  letter-spacing: rem(0.05);
+  margin-top: rem(12);
+
+  @include mq("md") {
+    font-size: rem(16);
+  }
+}
+
+.p-blog2__cardText {
+  font-size: rem(14);
+  color: $text;
+  line-height: 1.5;
+  letter-spacing: rem(0.02);
+  margin-top: rem(12);
+
+  @include mq("md") {
+    font-size: rem(13);
+  }
+}
+
+.p-blog2__readMore {
+  text-align: center;
+  margin-top: rem(50);
+
+  @include mq("md") {
+    margin-top: rem(30);
+  }
+}
