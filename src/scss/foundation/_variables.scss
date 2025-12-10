@@ -54,6 +54,13 @@ Osaka,
 sans-serif;
 $second-font-family: 'Noto Serif JP',
 serif;
+// プロジェクト固有フォント（Figmaより）
+
+$avenir-font: 'Avenir',
+sans-serif;
+$tsukugo-font: 'FOT-TsukuGo Pro',
+'Noto Sans JP',
+sans-serif;
 
 
 // フォントウェイト
@@ -101,6 +108,15 @@ $gray2: #F1F1F1;
 $red: #D22626;
 $orange: orange;
 $green: #00A651;
+// プロジェクト固有色（Figmaより）
+$dark-gray: #262626;
+$border-gray: #817E78;
+$bg-light: #f5f5f5;
+$contact-beige: #f9f8f5;
+$contact-text: #475b6c;
+$contact-accent-yellow: #f5bc42;
+$contact-accent-blue: #3c91b5;
+$contact-icon-blue: #317491;
 
 
 ////////////////////

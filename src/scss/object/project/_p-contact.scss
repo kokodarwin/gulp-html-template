@@ -1,0 +1,193 @@
+@use "foundation" as *;
+
+.p-contact {
+  padding-block: rem(80);
+
+  @include mq("md") {
+    padding-block: rem(60);
+  }
+}
+
+.p-contact__panel {
+  position: relative;
+  max-width: rem(1760);
+  margin-inline: auto;
+  background-color: $contact-beige;
+  border-radius: rem(40);
+  padding-block: rem(96);
+  padding-inline: rem(120);
+  display: flex;
+  align-items: flex-start;
+  gap: rem(40);
+
+  @include mq("lg") {
+    max-width: calc(100% - rem(50));
+    padding-inline: rem(60);
+  }
+
+  @include mq("md") {
+    flex-direction: column;
+    padding-block: rem(64);
+    padding-inline: rem(24);
+    gap: rem(32);
+  }
+
+  @include mq("sm") {
+    border-radius: rem(24);
+  }
+}
+
+.p-contact__illustration {
+  position: absolute;
+  top: rem(-56);
+  left: rem(60);
+  width: rem(118);
+  height: rem(78);
+
+  @include mq("md") {
+    left: 50%;
+    transform: translateX(-50%);
+    width: rem(140);
+    height: auto;
+    top: rem(-64);
+  }
+}
+
+.p-contact__illustration img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.p-contact__content {
+  max-width: rem(520);
+}
+
+.p-contact__heading {
+  margin-bottom: rem(24);
+}
+
+.p-contact__label {
+  color: $contact-accent-yellow;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: rem(16);
+  font-weight: $bold;
+  line-height: 1;
+}
+
+.p-contact__title {
+  margin-top: rem(12);
+  color: $contact-text;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: rem(32);
+  font-weight: $bold;
+  line-height: 1.5;
+}
+
+.p-contact__deco {
+  margin-top: rem(12);
+  margin-left: rem(8);
+  width: rem(298);
+}
+
+.p-contact__deco img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.p-contact__text {
+  color: $contact-text;
+  font-family: $base-font-family;
+  font-size: rem(14);
+  font-weight: $regular;
+  line-height: 2;
+}
+
+.p-contact__text p + p {
+  margin-top: rem(10);
+}
+
+.p-contact__cards {
+  display: flex;
+  gap: rem(32);
+  margin-left: auto;
+
+  @include mq("md") {
+    width: 100%;
+    flex-direction: column;
+    margin-left: 0;
+  }
+}
+
+.p-contact__card {
+  width: rem(418);
+  background-color: $white;
+  border-radius: rem(40);
+  padding-block: rem(40);
+  padding-inline: rem(32);
+  text-align: center;
+  box-shadow: 0 rem(2) rem(6) rgba(0, 0, 0, 0.03);
+
+  @include mq("md") {
+    width: 100%;
+    border-radius: rem(24);
+  }
+}
+
+.p-contact__icon {
+  width: rem(60);
+  height: rem(60);
+  margin-inline: auto;
+  margin-top: rem(10);
+  margin-bottom: rem(24);
+}
+
+.p-contact__icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.p-contact__description {
+  color: $contact-text;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: rem(14);
+  font-weight: $bold;
+  line-height: 2;
+  margin-bottom: rem(28);
+}
+
+.p-contact__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: rem(8);
+  width: 100%;
+  height: rem(50);
+  border-radius: rem(25);
+  background-color: $contact-accent-yellow;
+  color: $white;
+  font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
+  font-size: rem(18);
+  font-weight: $bold;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.p-contact__button--blue {
+  background-color: $contact-accent-blue;
+}
+
+.p-contact__arrow {
+  width: rem(19);
+  height: rem(19);
+  transform: rotate(180deg);
+}
+
+.p-contact__arrow img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+

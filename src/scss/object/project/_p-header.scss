@@ -2,7 +2,7 @@
 
 // ヘッダー
 .p-header {
-  background-color: #f5f5f5;
+  background-color: $bg-light;
 }
 
 .p-header__inner {
@@ -38,16 +38,16 @@
 }
 
 .p-header__navItem {
-  list-style: none;
+  display: block;
 }
 
 .p-header__navLink {
-  font-family: 'Avenir', sans-serif;
+  font-family: $avenir-font;
   font-size: rem(18);
   font-weight: 400;
   line-height: 1;
   letter-spacing: 0.04em;
-  color: #262626;
+  color: $dark-gray;
   text-decoration: none;
   transition: opacity 0.3s;
 }
@@ -62,20 +62,20 @@
   justify-content: center;
   width: rem(180);
   height: rem(52);
-  border: 1px solid #817e78;
-  font-family: 'FOT-TsukuGo Pro', 'Noto Sans JP', sans-serif;
+  border: 1px solid $border-gray;
+  font-family: $tsukugo-font;
   font-size: rem(21);
   font-weight: 600;
   line-height: rem(32);
   letter-spacing: 0.15em;
-  color: #262626;
+  color: $dark-gray;
   text-decoration: none;
   transition: background-color 0.3s, color 0.3s;
 }
 
 .p-header__btn:hover {
-  background-color: #262626;
-  color: #fff;
+  background-color: $dark-gray;
+  color: $white;
 }
 
 // ヘッダーのアニメーション
@@ -98,7 +98,7 @@ header.UpMove {
 header.DownMove {
   animation: DownAnime 0.5s forwards;
   top: 0px;
-  background-color: #fff;
+  background-color: $white;
 }
 
 @keyframes DownAnime {
