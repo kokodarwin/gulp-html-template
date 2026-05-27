@@ -27,9 +27,6 @@ jQuery(function($) {
     });
 
 
-
-
-
     // スムーススクロール (絶対パスのリンク先が現在のページであった場合でも作動)
 
     $(document).on("click", 'a[href*="#"]', function() {
@@ -47,16 +44,6 @@ jQuery(function($) {
         return false;
     });
 
-
-    //youtube
-    if ($(".js-modal-video").length) {
-        $(".js-modal-video").modalVideo({
-            channel: "youtube",
-            youtube: {
-                controls: 1, // コントロール表示（0は非表示）
-            },
-        });
-    }
 
     //ヘッダーがスクロールすると隠れる Safariの問題も対応済み
 
@@ -79,97 +66,6 @@ jQuery(function($) {
     });
 
 
-
-
-
-    //モーダル複数
-    $('.js-modalOpen').click(function() {
-        var modalId = $(this).attr('data-modal');
-        $('.js-modalBlock').hide();
-        $('#' + modalId).fadeIn(500);
-        $('.js-modal').fadeIn(500);
-    });
-
-    $('.js-modalClose').click(function() {
-        $('.js-modal, .js-modalBlock').fadeOut(500);
-    });
-
-    $('.js-modal').click(function(event) {
-        if (!$(event.target).closest('.js-modalBlock').length) {
-            $('.js-modal, .js-modalBlock').fadeOut(500);
-        }
-    });
-
-    $('.js-modalBlock').click(function(event) {
-        event.stopPropagation();
-    });
-
-
-
-
-
-    // アコーディオン機能
-    $('.js-accordion-trigger').click(function() {
-        var $item = $(this).closest('.accordion__item');
-        var $head = $(this);
-        var $body = $item.find('.accordion__body');
-
-        // クリックされたアイテムの状態を切り替え
-        if ($head.hasClass('is-active')) {
-            // 閉じる
-            $head.removeClass('is-active');
-            $body.removeClass('is-active');
-        } else {
-            // 開く
-            $head.addClass('is-active');
-            $body.addClass('is-active');
-        }
-    });
-
-
-    //モーダル1つ
-    // $('.js-modalOpen').click(function() {
-    //     $('.js-modal').fadeIn(500);
-    // });
-
-    // $('.js-modalClose').click(function() {
-    //     $('.js-modal').fadeOut(500);
-    // });
-
-    // $('.js-modal').click(function(event) {
-    //     if (!$(event.target).closest('.js-modalBlock').length) {
-    //         $('.js-modal').fadeOut(500);
-    //     }
-    // });
-
-    // $('.js-modalBlock').click(function(event) {
-    //     event.stopPropagation();
-    // });
-
-    //swiper
-    var swiper = new Swiper(".js-slider", {
-        loop: true,
-        effect: "fade",
-        speed: 2000,
-        allowTouchMove: false, // スワイプ無効
-        autoplay: {
-            delay: 2000,
-            disableOnInteraction: false,
-        },
-        slidesPerView: 1,
-        disableOnInteraction: false,
-        loopAdditionalSlides: 1,
-        centeredSlides: true,
-        // 前後の矢印
-        navigation: {
-            nextEl: '.js-bannerNext',
-            prevEl: '.js-bannerPrev',
-        },
-        pagination: {
-            el: ".p-slider__pagination",
-            clickable: true,
-        },
-    });
 
 });
 

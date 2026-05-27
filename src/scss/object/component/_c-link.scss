@@ -1,4 +1,4 @@
-@use "foundation"as *;
+@use "foundation" as *;
 
 
 
@@ -10,7 +10,8 @@
 .c-link {
   position: relative;
   line-height: 1;
-  color: $black;
+  color: #000;
+  transition: .3s opacity;
 }
 
 .c-link::after {
@@ -21,16 +22,10 @@
   right: rem(-15);
   top: 0.3em;
   background: url(../img/common/link.svg) center center/contain no-repeat;
+}
 
-  @media (any-hover: hover) {
-    :hover {}
+@media (any-hover: hover) {
+  .c-link:hover {
+    opacity: .7;
   }
-
-  @media (hover: hover) {
-    :hover {}
-  }
-
-
-
-
 }

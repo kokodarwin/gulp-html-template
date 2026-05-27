@@ -19,7 +19,6 @@ const mqpacker = require("css-mqpacker");
 const sortCSSmq = require('sort-css-media-queries');
 const autoprefixer = require("autoprefixer");
 const cssdeclsort = require("css-declaration-sorter");
-const postcssCalc = require("postcss-calc");
 
 const imagemin = require("gulp-imagemin");
 const imageminPngquant = require("imagemin-pngquant");
@@ -39,14 +38,22 @@ const isDevelopment = mode.development();
 
 // HTML===========================================
 const htmlCopy = (done) => {
-    return src('./src/**/*.html')
+    return src('./src/**/*.html', {
+            since: lastRun(htmlCopy)
+        })
+        .pipe(changed('./dist'))
         .pipe(dest('./dist'));
 }
 
 
 // SCSS===========================================
 const compileSass = (done) => {
-    const postcssPlugins = [
+    // 開発時は軽量なプラグインのみ、本番時は全て適用
+    const postcssPlugins = isDevelopment ? [
+        autoprefixer({
+            cascade: false
+        })
+    ] : [
         autoprefixer({
             cascade: false
         }),
@@ -56,9 +63,10 @@ const compileSass = (done) => {
         mqpacker({
             sort: sortCSSmq
         }),
-        // postcssCalc()
     ];
-    return src("./src/scss/**/*.scss", {
+
+    // style.scssのみをコンパイル（パーシャルファイルの変更も検知）
+    return src("./src/scss/style.scss", {
             sourcemaps: (isDevelopment ? true : false)
         })
         .pipe(plumber({
@@ -66,22 +74,23 @@ const compileSass = (done) => {
         }))
         .pipe(sassGlob())
         .pipe(sass.sync({
-            outputStyle: "expanded",
-            includePaths: ['src/scss']
+            outputStyle: isDevelopment ? "expanded" : "compressed",
+            includePaths: ['src/scss'],
+            fiber: false
         }))
         .pipe(postcss(postcssPlugins))
         .pipe(dest("./dist/css", {
             sourcemaps: (isDevelopment ? "./sourcemaps" : false)
         }))
-        .pipe(notify({
-            message: 'Sassがコンパイルされました！',
-            onLast: true
-        }));
+        .pipe(browserSync.stream()); // streamでCSS注入（リロード不要）
 };
 
 // JavaScript===========================================
 const jsCopy = (done) => {
-    return src('./src/js/**/*.js')
+    return src('./src/js/**/*.js', {
+            since: lastRun(jsCopy)
+        })
+        .pipe(changed('./dist/js'))
         .pipe(dest('./dist/js'));
 }
 
@@ -117,13 +126,27 @@ const imageminOption = [
         colors: 256
     }),
 ];
+const videoExts = '*.{mp4,webm,mov,avi,ogv}';
+
 const imageminFunc = () => {
-    return src('./src/img/**/*.{png,jpg,jpeg,svg}')
+    return src(['./src/img/**/*.{png,jpg,jpeg,svg}', `!./src/img/**/${videoExts}`])
         .pipe(plumber({
             errorHandler: notify.onError("Error: <%= error.message %>")
         }))
         .pipe(changed('./dist/img'))
         .pipe(imagemin(imageminOption))
+        .pipe(dest('./dist/img'));
+}
+
+const imageCopy = () => {
+    return src(['./src/img/**/*', `!./src/img/**/${videoExts}`])
+        .pipe(changed('./dist/img'))
+        .pipe(dest('./dist/img'));
+}
+
+const videoCopy = () => {
+    return src(`./src/img/**/${videoExts}`)
+        .pipe(changed('./dist/img'))
         .pipe(dest('./dist/img'));
 }
 
@@ -155,17 +178,16 @@ const distClean = () => {
 const buildServer = (done) => {
     browserSync.init({
         port: 3000,
-        files: ["**/*"],
-        // 静的サイト
         server: {
             baseDir: "./dist"
         },
-        // 動的サイト
-        // proxy: "http://localsite.local/",
-        open: true,
-        watchOptions: {
-            debounceDelay: 1000,
-        },
+        open: false,
+        notify: false,
+        ui: false,
+        // 高速化設定
+        reloadDelay: 0,
+        reloadDebounce: 0,
+        injectChanges: true,
     });
     done();
 };
@@ -176,13 +198,14 @@ const browserReload = (done) => {
 };
 
 
-
 const watchFiles = () => {
-    watch("./src/**/*.html", series(htmlCopy, browserReload))
-    watch("./src/scss/**/*.scss", series(compileSass, browserReload));
+    watch("./src/**/*.html", series(htmlCopy, browserReload));
+    // SCSSはstreamでCSS注入するのでbrowserReload不要
+    watch("./src/scss/**/*.scss", compileSass);
     watch("./src/js/**/*.js", series(jsCopy, browserReload));
-    watch("./src/img/**/*", series(parallel(imageminFunc, generateWebp), browserReload));
-    watch("./src/copy/**/*.html", series(copy, browserReload))
+    watch(["./src/img/**/*", `!./src/img/**/${videoExts}`], series(imageCopy, browserReload));
+    watch(`./src/img/**/${videoExts}`, series(videoCopy, browserReload));
+    watch("./src/copy/**/*", series(copy, browserReload));
 };
 
 
@@ -193,12 +216,15 @@ module.exports = {
     copy: copy,
     imagemin: imageminFunc,
     webp: generateWebp,
-    image: parallel(imageminFunc, generateWebp),
+    video: videoCopy,
+    image: parallel(imageminFunc, generateWebp, videoCopy),
     distclean: distClean,
-    build: series(distClean, parallel(htmlCopy, compileSass, jsCopy, copy, imageminFunc, generateWebp)),
+    // 本番ビルド: 画像圧縮・webp変換あり
+    build: series(distClean, parallel(htmlCopy, compileSass, jsCopy, copy, imageminFunc, generateWebp, videoCopy)),
+    // 開発: 画像圧縮なし・軽量PostCSS
     default: series(
         distClean,
-        parallel(htmlCopy, compileSass, jsCopy, copy, imageminFunc, generateWebp),
+        parallel(htmlCopy, compileSass, jsCopy, copy, imageCopy, videoCopy),
         series(buildServer, watchFiles)
     ),
 };
